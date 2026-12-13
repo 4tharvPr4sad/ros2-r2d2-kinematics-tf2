@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="r2d2">
+
+  <xacro:include filename="$(find r2d2_description)/urdf/inertial_macros.xacro"/>
+  <xacro:include filename="$(find r2d2_description)/urdf/chassis.xacro"/>
+  <xacro:include filename="$(find r2d2_description)/urdf/wheels.xacro"/>
+  <xacro:include filename="$(find r2d2_description)/urdf/dome_head.xacro"/>
+  <xacro:include filename="$(find r2d2_description)/urdf/utility_arm.xacro"/>
+
+</robot>

@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Shared Dimensions (meters & kg) -->
+  <xacro:property name="body_radius" value="0.20"/>
+  <xacro:property name="body_length" value="0.50"/>
+  <xacro:property name="body_mass"   value="10.0"/>
+  <xacro:property name="base_height" value="0.45"/>
+
+  <!-- Materials (RGBA: Red Green Blue Alpha, range 0.0 to 1.0) -->
+  <material name="white">
+    <color rgba="0.95 0.95 0.95 1.0"/>
+  </material>
+  <material name="blue">
+    <color rgba="0.1 0.3 0.8 1.0"/>
+  </material>
+  <material name="silver">
+    <color rgba="0.75 0.75 0.78 1.0"/>
+  </material>
+  <material name="dark_grey">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+  <material name="black">
+    <color rgba="0.05 0.05 0.05 1.0"/>
+  </material>
+
+  <!-- 1. Ground projection frame (always at z = 0) -->
+  <link name="base_footprint"/>
+
+  <!-- Fixed joint lifting the torso center to z = 0.45 m above ground -->
+  <joint name="base_footprint_to_base_link" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0.0 0.0 ${base_height}" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <!-- 2. Main cylindrical torso -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="${body_radius}" length="${body_length}"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="${body_radius}" length="${body_length}"/>
+      </geometry>
+    </collision>
+
+    <xacro:inertial_cylinder mass="${body_mass}" length="${body_length}" radius="${body_radius}">
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </xacro:inertial_cylinder>
+  </link>
+
+</robot>

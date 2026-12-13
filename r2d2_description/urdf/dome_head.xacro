@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="dome_radius" value="${body_radius}"/>
+  <xacro:property name="dome_mass"   value="2.5"/>
+
+  <link name="dome_head">
+    <!-- Main Silver Dome -->
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <sphere radius="${dome_radius}"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+
+    <!-- Front Camera/Eye Box (Visual Indicator for +X Direction) -->
+    <visual>
+      <origin xyz="0.17 0.0 0.08" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.05 0.06 0.05"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <sphere radius="${dome_radius}"/>
+      </geometry>
+    </collision>
+
+    <xacro:inertial_sphere mass="${dome_mass}" radius="${dome_radius}">
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </xacro:inertial_sphere>
+  </link>
+
+  <!-- Revolute Joint: Sits at top of base_link (z = +0.25m) and rotates around Z -->
+  <joint name="head_swivel_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="dome_head"/>
+    <origin xyz="0.0 0.0 ${body_length/2.0}" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="${-pi}" upper="${pi}" effort="10.0" velocity="2.0"/>
+  </joint>
+
+</robot>

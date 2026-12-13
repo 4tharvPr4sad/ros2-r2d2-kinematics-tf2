@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="arm_length"      value="0.20"/>
+  <xacro:property name="arm_thickness"   value="0.03"/>
+  <xacro:property name="arm_mass"        value="0.4"/>
+  <xacro:property name="arm_mount_x"     value="0.18"/>
+  <xacro:property name="arm_max_extend"  value="0.30"/>
+
+  <!-- Sliding Arm Link -->
+  <link name="utility_arm">
+    <visual>
+      <!-- Shift center by +arm_length/2 so the arm starts at x=0 and ends at x=0.20 -->
+      <origin xyz="${arm_length/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="${arm_length} ${arm_thickness} ${arm_thickness}"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+
+    <collision>
+      <origin xyz="${arm_length/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="${arm_length} ${arm_thickness} ${arm_thickness}"/>
+      </geometry>
+    </collision>
+
+    <xacro:inertial_box mass="${arm_mass}" x="${arm_length}" y="${arm_thickness}" z="${arm_thickness}">
+      <origin xyz="${arm_length/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </xacro:inertial_box>
+  </link>
+
+  <!-- Prismatic Joint: Slides straight out along dome_head's +X axis -->
+  <joint name="arm_extension_joint" type="prismatic">
+    <parent link="dome_head"/>
+    <child link="utility_arm"/>
+    <origin xyz="${arm_mount_x} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="1.0 0.0 0.0"/>
+    <limit lower="0.0" upper="${arm_max_extend}" effort="10.0" velocity="0.5"/>
+  </joint>
+
+  <!-- End-Effector Tip Frame (exact point we will track in TF2 & Eigen3) -->
+  <link name="arm_tip"/>
+
+  <joint name="arm_to_tip_joint" type="fixed">
+    <parent link="utility_arm"/>
+    <child link="arm_tip"/>
+    <origin xyz="${arm_length} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+</robot>

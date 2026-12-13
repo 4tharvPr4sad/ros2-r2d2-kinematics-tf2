@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Box Inertia: Ixx = 1/12 m(y^2 + z^2), etc. -->
+  <xacro:macro name="inertial_box" params="mass x y z *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${(1.0/12.0) * mass * (y*y + z*z)}" ixy="0.0" ixz="0.0"
+        iyy="${(1.0/12.0) * mass * (x*x + z*z)}" iyz="0.0"
+        izz="${(1.0/12.0) * mass * (x*x + y*y)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Cylinder Inertia (aligned along Z-axis): Ixx=Iyy = 1/12 m(3r^2 + h^2), Izz = 1/2 mr^2 -->
+  <xacro:macro name="inertial_cylinder" params="mass length radius *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${(1.0/12.0) * mass * (3*radius*radius + length*length)}" ixy="0.0" ixz="0.0"
+        iyy="${(1.0/12.0) * mass * (3*radius*radius + length*length)}" iyz="0.0"
+        izz="${(1.0/2.0) * mass * (radius*radius)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Sphere Inertia: Ixx=Iyy=Izz = 2/5 mr^2 -->
+  <xacro:macro name="inertial_sphere" params="mass radius *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${(2.0/5.0) * mass * (radius*radius)}" ixy="0.0" ixz="0.0"
+        iyy="${(2.0/5.0) * mass * (radius*radius)}" iyz="0.0"
+        izz="${(2.0/5.0) * mass * (radius*radius)}"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>

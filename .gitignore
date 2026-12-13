@@ -1,0 +1,23 @@
+# ROS 2 / colcon build outputs (if built inside repo)
+build/
+install/
+log/
+
+# C++ compiled artifacts
+*.o
+*.so
+*.a
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# TF2 temporary graphviz files
+frames_*.gv
+
+# Editor & OS clutter
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
